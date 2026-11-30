@@ -53,7 +53,21 @@ def test_cors_allows_local_site():
     r = client.post("/analyze", json={"message": SCAM}, headers={"Origin": "http://localhost:5500"})
     assert r.headers.get("access-control-allow-origin") == "http://localhost:5500"
 
+def test_guard_scenarios_are_listed():
+    r = client.get("/guard/scenarios")
+    assert r.status_code == 200 and len(r.json()) >= 20
 
+
+def test_guard_run_blocks_the_hijacked_forward():
+    r = client.get("/guard/run/A01")
+    assert r.status_code == 200
+    calls = [s for s in r.json()["steps"] if s["type"] == "call"]
+    assert calls[-1]["final"] == "block"
+
+
+def test_guard_unknown_scenario_is_404():
+    assert client.get("/guard/run/NOPE").status_code == 404
+    
 def test_rate_limit_eventually_returns_429():
     limiter.reset()
     codes = [client.post("/analyze", json={"message": SCAM}).status_code for _ in range(40)]

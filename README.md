@@ -92,6 +92,16 @@ A transformer model and a more diverse dataset are planned for Weeks 4-5. These 
 TrustLayer gives guidance, not guarantees. Detection can miss attacks or flag safe messages. Results, datasets and known weaknesses will be documented here as the project progresses. 
 See [docs/ERRORS.md](docs/ERRORS.md) for the baseline model's measured weaknesses.
 
+## Agent action guard
+
+TrustLayer includes a second layer that checks what an AI agent is about to do, not only what it read. A small policy engine refuses unknown tools and tools the task did not need, blocks outside destinations the user never named once untrusted content has been read, asks for approval on high-impact actions, and binds each approval to the exact action, with an expiry and single use. It works without the detector, and uses the detector as one extra signal.
+
+- Design: [docs/GUARD_DESIGN.md](docs/GUARD_DESIGN.md)
+- Results on hand-written scenarios: [docs/GUARD_RESULTS.md](docs/GUARD_RESULTS.md)
+- Known weaknesses: [docs/GUARD_LIMITS.md](docs/GUARD_LIMITS.md)
+- Live demo: https://trustlayer-api-ahca.onrender.com/guard-demo.html
+
+The guard limits what a hijacked agent can do. It does not stop prompt injection by itself.
 ## How explanations work
 
 Each result lists: (1) warning signs found by hand-written rules, with the matching words quoted; (2) words that raised the risk score most, found by removing words one at a time; and (3) advice text for the verdict. If the model flags a message but no rule fires, the tool says so instead of inventing a reason. Nothing is sent to any outside service. The rules are tested in tests/test_explain.py, and their known gaps (for example German or Spanish injections and Hinglish or Tanglish scams) are listed in docs/ERRORS.md.
