@@ -221,7 +221,7 @@ def week5(url):
                 res = json.loads(r.read().decode())
             add("PASS", 5, f"live /analyze answered in {time.time() - t1:.1f}s: {res.get('verdict')} (risk {res.get('score')})")
         except urllib.error.HTTPError as e:
-            add("FAIL", 5, f"live API returned HTTP {e.code}")
+            add("FAIL", 5, f"live API returned HTTP {e.code} for {e.geturl()}")
         except Exception as e:
             add("FAIL", 5, f"live API not reachable: {e}")
     else:
