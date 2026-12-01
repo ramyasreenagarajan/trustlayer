@@ -87,6 +87,15 @@ How to read this:
 
 A transformer model and a more diverse dataset are planned for Weeks 4-5. These are baseline results, not a finished product.
 
+## Red-team testing
+
+I attack my own detector with changes a scammer could make, and measure how often it stops flagging messages that it caught before. Changes include hidden characters, spaced or dotted letters, look-alike digits, defanged links, synonyms, Hinglish and Tanglish phrases, polite padding, and injections that avoid the words "AI" and "assistant". A text cleaner and training on attack variants of training messages reduced the easy cases. Attacks the fix was not designed for (hold-out transforms) are reported separately, along with false alarms on harmless changes.
+
+- Results and caveats: [docs/REDTEAM.md](docs/REDTEAM.md)
+- The guard was also fuzzed, which found and fixed a bypass ([docs/GUARD_LIMITS.md](docs/GUARD_LIMITS.md)).
+
+These are static attacks written by me. An adaptive attacker will do better, so the numbers are a floor, not a guarantee.
+
 ## Limitations
 
 TrustLayer gives guidance, not guarantees. Detection can miss attacks or flag safe messages. Results, datasets and known weaknesses will be documented here as the project progresses. 
