@@ -124,6 +124,7 @@ function render(r){
   fill($("words"), r.influential_words.map(w => w.word));
   fill($("advice"), r.advice);
   $("disclaimer").textContent = r.disclaimer;
+  if (r.cleaned) $("disclaimer").textContent = "Hidden characters and spacing tricks were removed before checking. " + r.disclaimer;
   $("result").hidden = false;
   $("result").scrollIntoView({behavior: "smooth", block: "nearest"});
 }

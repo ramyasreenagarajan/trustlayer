@@ -2,6 +2,7 @@ import os
 import sys
 import json
 import joblib
+from normalize import normalize
 from pathlib import Path
 
 from explain import warning_signs, influential_words, advice, DISCLAIMER
@@ -30,8 +31,9 @@ def analyze(text, lang="en"):
                 "signs": [], "influential_words": [], "advice": [], "disclaimer": DISCLAIMER}
 
     model, t = _load()
+    scored = normalize(text)
     classes = list(model.classes_)
-    probs = dict(zip(classes, (float(p) for p in model.predict_proba([text])[0])))
+    probs = dict(zip(classes, (float(p) for p in model.predict_proba([scored])[0])))
     risk = 1.0 - probs["safe"]
     attack = "prompt_injection" if probs["prompt_injection"] > probs["scam"] else "scam"
 
@@ -42,13 +44,13 @@ def analyze(text, lang="en"):
     else:
         verdict, label = "Low risk", "safe"
 
-    words = influential_words(text, model) if verdict != "Low risk" else []
+    words = influential_words(scored, model) if verdict != "Low risk" else []
     return {
         "verdict": verdict,
         "score": int(round(risk * 100)),
         "label": label,
         "probabilities": {k: round(v, 3) for k, v in probs.items()},
-        "signs": warning_signs(text),
+        "signs": warning_signs(scored),
         "influential_words": words,
         "advice": advice(verdict, lang),
         "disclaimer": DISCLAIMER,
