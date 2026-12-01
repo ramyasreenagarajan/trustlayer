@@ -99,7 +99,7 @@ TrustLayer includes a second layer that checks what an AI agent is about to do, 
 - Design: [docs/GUARD_DESIGN.md](docs/GUARD_DESIGN.md)
 - Results on hand-written scenarios: [docs/GUARD_RESULTS.md](docs/GUARD_RESULTS.md)
 - Known weaknesses: [docs/GUARD_LIMITS.md](docs/GUARD_LIMITS.md)
-- Live demo: https://trustlayer-api-ahca.onrender.com/guard-demo.html
+- Live demo: https://trustlayer-3xio.onrender.com/guard-demo.html
 
 The guard limits what a hijacked agent can do. It does not stop prompt injection by itself.
 ## How explanations work
