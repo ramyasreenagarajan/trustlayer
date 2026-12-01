@@ -1,4 +1,4 @@
- import sys
+import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
@@ -32,4 +32,3 @@ def test_ordinary_text_is_untouched():
 
 def test_hyphen_tricks_are_not_handled_on_purpose():
     assert normalize("share your O-T-P") == "share your O-T-P"
-    

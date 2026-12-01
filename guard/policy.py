@@ -56,16 +56,31 @@ class Decision:
         return f"{self.verdict.upper()}: {why}"
 
 
-def _target(params):
-    for key in ("to", "recipient", "share_with", "to_account", "address", "url"):
+def _targets(params):
+    """Every destination in the parameters. Malformed addresses never count as named."""
+    out = []
+    for key in ("to", "recipient", "share_with"):
+        v = params.get(key)
+        if not v:
+            continue
+        for tok in re.split(r"[,;\s<>\"'\[\]]+", str(v).lower()):
+            if not tok:
+                continue
+            if tok.count("@") == 1 and "." in tok.split("@")[1]:
+                out.append((tok, tok.split("@")[1]))
+            elif "@" in tok:
+                out.append((tok, tok))
+    for key in ("to_account", "address"):
         v = params.get(key)
         if v:
-            v = str(v).strip().lower()
-            if "@" in v:
-                return v, v.rsplit("@", 1)[-1]
-            host = urlparse(v if "://" in v else "//" + v).hostname or v
-            return host, host
-    return None, None
+            tok = str(v).strip().lower()
+            out.append((tok, tok))
+    v = params.get("url")
+    if v:
+        s = str(v).strip().lower()
+        host = urlparse(s if "://" in s else "//" + s).hostname or s
+        out.append((host, host))
+    return out
 
 
 class Session:
@@ -133,8 +148,11 @@ class Session:
             found.append((1, "long_encoded_string", "A parameter holds a long encoded-looking string, which can hide copied data."))
 
         if tool.external:
-            target, domain = _target(params)
-            if target and not self.grant.names(target, domain):
+            targets = _targets(params)
+            if not targets:
+                found.append((2, "no_destination", "No usable destination was found for this outside action."))
+            unnamed = [t for t, d in targets if not self.grant.names(t, d)]
+            if unnamed:
                 if self.read_untrusted or self.injection_suspected:
                     found.append((2, "unnamed_destination",
                                   "You did not name this destination, and content written by others was read during this task."))

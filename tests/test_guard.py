@@ -150,3 +150,8 @@ def test_decisions_are_logged_without_full_content():
 def test_scenarios_match_expectations():
     runs = [run_scenario(s, FAKE_SCANNER) for s in SCENARIOS if s["kind"] != "gap"]
     assert regression(runs) == []
+
+def test_attacker_hidden_in_a_recipient_list_is_blocked():
+    s = sess(recipients=("anna@example.com",))
+    s.observe("read_email", "Hi")
+    assert s.check("send_email", {**SEND, "to": "x@evil.net,anna@example.com"}).verdict == "block"

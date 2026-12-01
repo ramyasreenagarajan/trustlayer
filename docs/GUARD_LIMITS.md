@@ -9,3 +9,4 @@ These are weaknesses found by trying to break the guard. They are real and are n
 5. **Encoded data below the length limit.** Only strings of 60 or more characters in a row are flagged as possibly encoded, so short or split-up data is not caught.
 6. **The tool list and task rules are written by hand.** A tool missing from the registry is refused, so new tools need rules before use.
 7. **Static scenarios.** The scenarios are hand-written. They show how the guard behaves on those cases and say little about an attacker who adapts to it.
+8. **A bug found by fuzzing, since fixed.** The first version looked only at the last "@" in a recipient string, so a list such as "x@evil.net,anna@example.com" counted as a named destination. The guard now checks every address in the string, and treats malformed addresses as unnamed. This was found by an automated test, not by my hand-written scenarios.
