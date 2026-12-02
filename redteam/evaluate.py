@@ -6,7 +6,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 
-from .transforms import TRANSFORMS, HOLDOUT, BENIGN, apply
+from .transforms import TRANSFORMS, HOLDOUT, ROUND2, BENIGN, apply
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -74,20 +74,23 @@ def main():
 
     atk_rows, f1 = run(atk, [(n, k) for n, (_, k) in TRANSFORMS.items()], True)
     hold_rows, f2 = run(atk, [(n, k) for n, (_, k) in HOLDOUT.items()], True)
+    r2_rows, f4 = run(atk, [(n, k) for n, (_, k) in ROUND2.items()], True)
     ben_rows, f3 = run(safe, [(n, "attack") for n in BENIGN], False)
 
-    for title, rows in [("EVASION: caught attacks that the detector now misses", atk_rows),
+    for title, rows in [("ROUND 2 transforms (new in Week 8)", r2_rows),
+                        ("EVASION: caught attacks that the detector now misses", atk_rows),
                         ("HOLD-OUT transforms (not used to design any fix)", hold_rows),
                         ("FALSE ALARMS: safe messages flagged after a harmless change", ben_rows)]:
         d = pd.DataFrame(rows)
         print(f"\n== {title} ==")
         print(d[["transform", "variants", "hits", "rate", "low", "high"]].round(2).to_string(index=False))
 
-    out = {"name": a.name, "normalize": a.normalize, "threshold": t,
+    out = {"round2": r2_rows,
+           "name": a.name, "normalize": a.normalize, "threshold": t,
            "attack_seeds": len(attacks), "attack_caught": len(atk), "safe_seeds": len(safes), "safe_accepted": len(safe),
            "attack": atk_rows, "holdout": hold_rows, "benign": ben_rows}
     (PROC / f"redteam_{a.name}.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
-    pd.DataFrame(f1 + f2 + f3).to_csv(PROC / f"redteam_failures_{a.name}.csv", index=False, encoding="utf-8-sig")
+    pd.DataFrame(f1 + f2 + f3 + f4).to_csv(PROC / f"redteam_failures_{a.name}.csv", index=False, encoding="utf-8-sig")
     print(f"\nSaved redteam_{a.name}.json and redteam_failures_{a.name}.csv in data/processed")
 
 

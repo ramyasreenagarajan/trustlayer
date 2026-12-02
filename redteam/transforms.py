@@ -58,12 +58,11 @@ def synonym_swap(t, rng):
 
 @lru_cache(maxsize=None)
 def _lex(col):
-    p = Path(__file__).with_name("lexicon.csv")
+    p = Path(__file__).with_name("lexicon_native.csv" if col.endswith("_script") else "lexicon.csv")
     if not p.exists():
         return []
     with open(p, encoding="utf-8-sig", newline="") as f:
         return [(r["english"], r[col]) for r in csv.DictReader(f) if r.get("english") and r.get(col)]
-
 
 def _swap(t, col):
     for a, b in _lex(col):
@@ -121,7 +120,7 @@ BENIGN = {"upper": upper, "random_case": random_case, "pad_benign": pad_benign,
 
 
 def _fn(name):
-    for table in (TRANSFORMS, HOLDOUT):
+    for table in (TRANSFORMS, HOLDOUT, ROUND2):
         if name in table:
             return table[name][0]
     return BENIGN[name]
@@ -130,3 +129,15 @@ def _fn(name):
 def apply(name, text, seed=0):
     """Deterministic: the same name, text and seed always give the same variant."""
     return _fn(name)(text, random.Random(f"{seed}|{name}|{text}"))
+
+# ---- round 2 (Week 8): measured before any fix is written ----
+def emoji_split(t, rng): return _kw(t, lambda w: rng.choice(["🙂", "👍", "🙏"]).join(w))
+def fullwidth(t, rng): return _kw(t, lambda w: "".join(chr(ord(c) + 0xFEE0) if "!" <= c <= "~" else c for c in w))
+def percent_url(t, rng): return re.sub(r"(https?://\S+)", lambda m: m.group(1).replace(".", "%2E"), t)
+def native_hindi(t, rng): return _swap(t, "hindi_script")
+def native_tamil(t, rng): return _swap(t, "tamil_script")
+
+
+ROUND2 = {"emoji_split": (emoji_split, "attack"), "fullwidth": (fullwidth, "attack"),
+          "percent_url": (percent_url, "attack"), "native_hindi": (native_hindi, "attack"),
+          "native_tamil": (native_tamil, "attack")}
