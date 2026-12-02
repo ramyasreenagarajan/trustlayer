@@ -3,7 +3,9 @@ import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
-PATH = Path("data/own/extra_own.csv")
+PATH = Path(sys.argv[sys.argv.index("--file") + 1]) if "--file" in sys.argv else Path("data/own/extra_own.csv")
+SOURCE = "blind" if "blind" in PATH.name else "own"
+PATH.parent.mkdir(parents=True, exist_ok=True)
 LABELS = {"s": "safe", "c": "scam", "i": "prompt_injection"}
 LANGS = {"e": "english", "h": "hinglish", "t": "tamil_translit"}
 
@@ -48,7 +50,7 @@ with open(PATH, "a", encoding="utf-8", newline="") as f:
         if lab not in LABELS or lang not in LANGS:
             print("Not saved. Use the letters shown.")
             continue
-        w.writerow([text, LABELS[lab], LANGS[lang], "own"])
+        w.writerow([text, LABELS[lab], LANGS[lang], SOURCE])
         f.flush()
         seen.add(norm(text))
         count += 1
