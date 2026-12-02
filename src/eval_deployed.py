@@ -37,10 +37,16 @@ def ci(y, p, n=1000):
 
 test, hard = load_split("test"), load_split("hard")
 both = pd.concat([test, hard], ignore_index=True)
+results = {}
 for name, d in [("test", test), ("hard", hard), ("own (test+hard)", both[both["source"].astype(str).str.startswith("own")])]:
     pr = predict(d)
     lo, hi = ci(d["label"], pr)
     att = (d["label"] != "safe").to_numpy()
     flagged = pr != "safe"
-    print(f"{name:<16} rows {len(d):>4} | macro F1 {mf1(d['label'], pr):.3f} (95% range {lo:.2f} to {hi:.2f}) | "
-          f"attacks caught {int((flagged & att).sum())}/{int(att.sum())} | safe flagged {int((flagged & ~att).sum())}/{int((~att).sum())}")
+    results[name] = {"rows": int(len(d)), "macro_f1": round(float(mf1(d["label"], pr)), 3), "low": round(float(lo), 3),
+                     "high": round(float(hi), 3), "attacks": int(att.sum()), "caught": int((flagged & att).sum()),
+                     "safe": int((~att).sum()), "safe_flagged": int((flagged & ~att).sum())}
+    x = results[name]
+    print(f"{name:<16} rows {x['rows']:>4} | macro F1 {x['macro_f1']:.3f} (95% range {x['low']:.2f} to {x['high']:.2f}) | "
+          f"attacks caught {x['caught']}/{x['attacks']} | safe flagged {x['safe_flagged']}/{x['safe']}")
+Path("data/processed/deployed_eval.json").write_text(json.dumps(results, indent=2), encoding="utf-8")

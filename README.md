@@ -1,3 +1,4 @@
+![tests](https://github.com/ramyasreenagarajan/trustlayer/actions/workflows/tests.yml/badge.svg)
 # TrustLayer
 
 An open-source toolkit that helps protect people and AI assistants from scam messages and hidden prompt-injection attacks.
@@ -95,6 +96,10 @@ I attack my own detector with changes a scammer could make, and measure how ofte
 - The guard was also fuzzed, which found and fixed a bypass ([docs/GUARD_LIMITS.md](docs/GUARD_LIMITS.md)).
 
 These are static attacks written by me. An adaptive attacker will do better, so the numbers are a floor, not a guarantee.
+
+## Responsible use
+
+The red-team scripts apply simple, well-known text tricks to measure and improve a defence. They are included to test and strengthen detectors, not to help craft scams. Do not use this project to deceive people.
 
 ## Limitations
 
