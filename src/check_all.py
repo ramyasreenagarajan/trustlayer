@@ -268,6 +268,7 @@ def week9():
     gj = ROOT / "data/processed/gate.json"
     if gj.exists():
         check(json.loads(gj.read_text(encoding="utf-8"))["passed"], 9, "the latest regression gate passed", "the latest regression gate FAILED")
+        
 def whole_repo():
     print("\n=== WHOLE REPOSITORY ===")
     files = [ROOT / "README.md", *sorted(ROOT.glob("*.md")), *sorted((ROOT / "docs").glob("*.md"))]
