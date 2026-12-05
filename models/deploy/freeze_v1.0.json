@@ -1,0 +1,9 @@
+{
+  "frozen_on": "2026-12-02T15:46:30",
+  "git_commit": "89e198a00c2f3115a44cf49b842d0bfa00593f89",
+  "uncommitted_changes_in_code_or_models": true,
+  "model_sha256": "1ae59719f6aac5fe25846d0c1895684a40e6141ad6b4091c6d1fa5fed6624108",
+  "thresholds_sha256": "ddc0755ed095adba6df30011ce937f502ec330143d1e0f6925a0289ea2db3cff",
+  "normalize_sha256": "e8e24654ab575d0107a0cc4dd94aed40ba9bde45a80107cf8061593aa9cd5c2d",
+  "note": "The blind set was written and first scored after this freeze."
+}
