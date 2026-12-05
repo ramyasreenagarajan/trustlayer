@@ -38,7 +38,12 @@ MILESTONES = [
     ("Week 8 Day 3", "docs/REDTEAM_ROUND2.md", "red-team round 2"),
     ("Week 8 Day 4", ".github/workflows/tests.yml", "CI and safety files"),
     ("Week 8 Day 5", "docs/SUMMARY.md", "summary and model card"),
-    ("Week 8 Day 7", None, "release v1.0.0"),
+    ("Week 9 Day 1", "docs/V1_1_PLAN.md", "v1.1 plan from feedback"),
+    ("Week 9 Day 2", "data/blind2/blind2_set.csv", "blind set 2 by other people"),
+    ("Week 9 Day 3", "docs/MODEL_DECISION.md", "model comparison decision"),
+    ("Week 9 Day 4", "src/gate.py", "regression gate"),
+    ("Week 9 Day 5", "docs/RUNBOOK.md", "runbook and blind set 2 result"),
+    ("Week 9 Day 7", "tag:v1.1.0", "release v1.1.0"),
 ]
 
 
@@ -89,7 +94,7 @@ def progress():
     tags = set(git("tag").splitlines())
     nxt = None
     for name, path, what in MILESTONES:
-        done = ("v1.0.0" in tags) if path is None else ex(path)
+        done = (path[4:] in tags) if str(path).startswith("tag:") else ex(path)
         print(f"[{'x' if done else ' '}] {name}: {what}")
         if not done and nxt is None:
             nxt = f"{name} ({what})"
@@ -236,7 +241,33 @@ def week8():
     for t in ["v0.2.0", "v0.3.0", "v1.0.0"]:
         check(t in tags, 8, f"tag {t} exists", f"tag {t} is not created yet", "WARN")
 
-
+def week9():
+    print("\n=== WEEK 9: v1.1 ===")
+    if not ex("docs/V1_1_PLAN.md"):
+        add("INFO", 9, "not started")
+        return
+    if not check(ex("data/frozen_v1/test.csv"), 9, "the v1.0 splits are frozen", "not frozen: run py src/extend_train.py --freeze", "WARN"):
+        return
+    for n in ("val", "test", "hard"):
+        same = (ROOT / "data/frozen_v1" / f"{n}.csv").read_bytes() == (ROOT / "data/processed" / f"{n}.csv").read_bytes()
+        check(same, 9, f"{n} split is unchanged since v1.0", f"{n} split differs from the v1.0 copy, so v1.0 and v1.1 scores are not comparable")
+    b2 = ROOT / "data/blind2/blind2_set.csv"
+    if b2.exists():
+        df = pd.read_csv(b2, dtype=str).fillna("")
+        tr = {norm(t) for t in pd.read_csv(ROOT / "data/processed/train.csv")["text"].astype(str)}
+        ov = int(df["text"].map(norm).isin(tr).sum())
+        check(ov == 0, 9, f"blind set 2 has {len(df)} rows, none in the training data", f"{ov} blind set 2 row(s) are also in the training data")
+    rj = ROOT / "data/processed/blind2_result.json"
+    if rj.exists():
+        d = json.loads(rj.read_text(encoding="utf-8"))
+        check(d["run_number"] == 1, 9, "blind set 2 was scored once", f"blind set 2 was scored {d['run_number']} times; only run 1 counts", "WARN")
+        check(d["first_run"]["model_matches_freeze"], 9, "the first run used the frozen v1.1 system", "the first run does not match the freeze")
+        t1, t2 = added_at("data/blind2/blind2_set.csv"), added_at("docs/BLIND2_RESULT.md")
+        if t1 and t2:
+            check(t1 < t2, 9, "blind set 2 was committed before its result", "blind set 2 was committed after its result", "FAIL")
+    gj = ROOT / "data/processed/gate.json"
+    if gj.exists():
+        check(json.loads(gj.read_text(encoding="utf-8"))["passed"], 9, "the latest regression gate passed", "the latest regression gate FAILED")
 def whole_repo():
     print("\n=== WHOLE REPOSITORY ===")
     files = [ROOT / "README.md", *sorted(ROOT.glob("*.md")), *sorted((ROOT / "docs").glob("*.md"))]
