@@ -84,3 +84,10 @@ Chosen thresholds (from `models/deploy/thresholds.json`): suspicious 0.375, atta
 - Memory and speed of the deployed model on the free host
 - How accurate the warning-sign explanations are
 - Hinglish and Tanglish accuracy (too few rows)
+
+## Week 9: transformer comparison, decision rule (written before the results)
+A transformer replaces the TF-IDF model only if all three hold:
+1. Its macro F1 is higher on the hard set or on my own messages, and a paired bootstrap 95% range of the difference excludes zero.
+2. It is not clearly worse on the test set (the range of the difference does not lie entirely below zero).
+3. It fits the free host: the DistilBERT multilingual file is about 542 MB and the host has 512 MB of memory, so any transformer needs a smaller build before it can be deployed.
+All three models see the same cleaned training text. They are compared on argmax predictions with no threshold, so no model gets extra tuning.

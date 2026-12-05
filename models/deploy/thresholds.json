@@ -1,5 +1,5 @@
 {
-  "t_suspicious": 0.35,
-  "t_attack": 0.55,
+  "t_suspicious": 0.3,
+  "t_attack": 0.5,
   "tuned_on": "validation rows, scores from a model trained on the train split only"
 }
