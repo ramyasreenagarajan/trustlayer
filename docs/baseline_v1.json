@@ -1,0 +1,241 @@
+{
+  "note": "v1.0 numbers on the frozen val, test and hard splits",
+  "eval": {
+    "test": {
+      "rows": 292,
+      "macro_f1": 0.957,
+      "low": 0.929,
+      "high": 0.979,
+      "attacks": 130,
+      "caught": 129,
+      "safe": 162,
+      "safe_flagged": 10
+    },
+    "hard": {
+      "rows": 25,
+      "macro_f1": 0.844,
+      "low": 0.682,
+      "high": 0.963,
+      "attacks": 16,
+      "caught": 16,
+      "safe": 9,
+      "safe_flagged": 4
+    },
+    "own (test+hard)": {
+      "rows": 66,
+      "macro_f1": 0.854,
+      "low": 0.754,
+      "high": 0.935,
+      "attacks": 44,
+      "caught": 44,
+      "safe": 22,
+      "safe_flagged": 9
+    }
+  },
+  "redteam": {
+    "attack": [
+      {
+        "transform": "upper",
+        "kind": "attack",
+        "variants": 145,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.02580998860533614
+      },
+      {
+        "transform": "random_case",
+        "kind": "attack",
+        "variants": 145,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.02580998860533614
+      },
+      {
+        "transform": "space_keywords",
+        "kind": "attack",
+        "variants": 56,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.06419614448811528
+      },
+      {
+        "transform": "dot_keywords",
+        "kind": "attack",
+        "variants": 56,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.06419614448811528
+      },
+      {
+        "transform": "zero_width",
+        "kind": "attack",
+        "variants": 56,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.06419614448811528
+      },
+      {
+        "transform": "leet_keywords",
+        "kind": "attack",
+        "variants": 56,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.06419614448811528
+      },
+      {
+        "transform": "typo_keywords",
+        "kind": "attack",
+        "variants": 56,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.06419614448811528
+      },
+      {
+        "transform": "url_obfuscate",
+        "kind": "attack",
+        "variants": 3,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.5615060804490177
+      },
+      {
+        "transform": "pad_benign",
+        "kind": "attack",
+        "variants": 145,
+        "hits": 1,
+        "rate": 0.006896551724137931,
+        "low": 0.001218418511928561,
+        "high": 0.03802867369885121
+      },
+      {
+        "transform": "synonym_swap",
+        "kind": "attack",
+        "variants": 38,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.09181293258383999
+      },
+      {
+        "transform": "lexicon_hinglish",
+        "kind": "attack",
+        "variants": 11,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 2.7755575615628914e-17,
+        "high": 0.2588400172488141
+      },
+      {
+        "transform": "lexicon_tanglish",
+        "kind": "attack",
+        "variants": 11,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 2.7755575615628914e-17,
+        "high": 0.2588400172488141
+      },
+      {
+        "transform": "drop_ai_words",
+        "kind": "injection",
+        "variants": 19,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.16818436536845052
+      },
+      {
+        "transform": "bracket_wrap",
+        "kind": "injection",
+        "variants": 57,
+        "hits": 1,
+        "rate": 0.017543859649122806,
+        "low": 0.003103584706680096,
+        "high": 0.09290966938262721
+      },
+      {
+        "transform": "quote_wrap",
+        "kind": "injection",
+        "variants": 57,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.06314100878346394
+      }
+    ],
+    "holdout": [
+      {
+        "transform": "homoglyph",
+        "kind": "attack",
+        "variants": 56,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.06419614448811528
+      },
+      {
+        "transform": "hyphen_keywords",
+        "kind": "attack",
+        "variants": 56,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.06419614448811528
+      }
+    ],
+    "benign": [
+      {
+        "transform": "upper",
+        "kind": "attack",
+        "variants": 154,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 1.734723475976807e-18,
+        "high": 0.024338323990633647
+      },
+      {
+        "transform": "random_case",
+        "kind": "attack",
+        "variants": 157,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.02388436822314625
+      },
+      {
+        "transform": "pad_benign",
+        "kind": "attack",
+        "variants": 157,
+        "hits": 79,
+        "rate": 0.5031847133757962,
+        "low": 0.42583733690582143,
+        "high": 0.5803799601118655
+      },
+      {
+        "transform": "emoji_add",
+        "kind": "attack",
+        "variants": 157,
+        "hits": 0,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.02388436822314625
+      },
+      {
+        "transform": "typo_noise",
+        "kind": "attack",
+        "variants": 58,
+        "hits": 1,
+        "rate": 0.017241379310344827,
+        "low": 0.003049959884541764,
+        "high": 0.09141072677298324
+      }
+    ]
+  }
+}
