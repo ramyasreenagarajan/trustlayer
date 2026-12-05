@@ -231,3 +231,7 @@ models/*.joblib
 data/audit/*
 
 testenv/
+
+data/feedback/*
+data/agreement/*
+data/frozen_v1/*
