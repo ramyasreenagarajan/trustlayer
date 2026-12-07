@@ -91,3 +91,10 @@ A transformer replaces the TF-IDF model only if all three hold:
 2. It is not clearly worse on the test set (the range of the difference does not lie entirely below zero).
 3. It fits the free host: the DistilBERT multilingual file is about 542 MB and the host has 512 MB of memory, so any transformer needs a smaller build before it can be deployed.
 All three models see the same cleaned training text. They are compared on argmax predictions with no threshold, so no model gets extra tuning.
+
+## Week 10: LLM baseline, decision rule (written before the results)
+- The prompt is tuned on validation rows only, then frozen (its hash is recorded). It is never changed after seeing hard, blind, blind 2 or test results.
+- The LLM sees only invented or public messages from this repository. The live service never sends user messages to an LLM.
+- A reply that cannot be parsed counts as "safe" (a miss).
+- The comparison uses the same rows for both systems, with a paired bootstrap range of the difference in macro F1.
+- An LLM is considered for deployment only if it is clearly better on hard, blind and blind 2 (ranges exclude zero), runs within the free host's limits, and sending messages to a third party is acceptable for users. Otherwise it stays an offline comparison.
