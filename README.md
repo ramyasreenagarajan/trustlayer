@@ -149,3 +149,7 @@ Press **`Ctrl+Shift+V`** to open the preview. You should see:
 The first line of your file shows ```` ```markdown ```` at the top. That's just the code-box label from copying, and it shouldn't be in the file. If it's there, delete that line, and also delete any stray ```` ``` ```` at the very bottom. The file should begin with `# TrustLayer`.
 
 When the preview looks right, move on to Part C (`docs/brief.md`).
+
+## LLM comparison
+
+I compared a zero-shot LLM with the deployed model on the same messages, offline, using a prompt tuned on validation rows only. The live service never sends user messages to an LLM. Results, limits and the decision are in [docs/LLM_BASELINE.md](docs/LLM_BASELINE.md).
