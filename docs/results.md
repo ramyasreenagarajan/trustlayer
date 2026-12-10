@@ -98,3 +98,8 @@ All three models see the same cleaned training text. They are compared on argmax
 - A reply that cannot be parsed counts as "safe" (a miss).
 - The comparison uses the same rows for both systems, with a paired bootstrap range of the difference in macro F1.
 - An LLM is considered for deployment only if it is clearly better on hard, blind and blind 2 (ranges exclude zero), runs within the free host's limits, and sending messages to a third party is acceptable for users. Otherwise it stays an offline comparison.
+
+## Ablation study: how I will read it (written before the results)
+- Four variants are trained on the same training rows and scored on the same test, hard and own rows, using plain argmax predictions with no threshold.
+- A part "helps" only if it improves a score or lowers evasion by more than the 95% range of the difference, otherwise I report "no clear effect".
+- Red-team seeds are test and hard attacks that the variant flags before any change, so each variant is judged on its own seeds.

@@ -16,7 +16,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 RES = []
 PLACEHOLDER = re.compile(r"\(n\)|\(Pattern|\(Cause|\(Fix|\(paste|\(write|\(your model|\(from [a-z_]+\)|<<<<<<<|>>>>>>>|YOUR-(SITE|API)")
-RISKY = re.compile(r"detects? (all|every)|\b100%|production[- ]ready|state[- ]of[- ]the[- ]art|(prevents?|stops?|solves?|eliminates?) (all )?prompt injection|unbreakable|bulletproof|foolproof|\bperfect|best[- ]in[- ]class", re.I)
+RISKY = re.compile(r"detects? (all|every)|\b100%|production[- ]ready|state[- ]of[- ]the[- ]art|(?<!not )(?<!n't )\b(prevents?|stops?|solves?|eliminates?) (all )?prompt injection|unbreakable|bulletproof|foolproof|\bperfect|best[- ]in[- ]class", re.I)
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 LABELS = {"safe", "scam", "prompt_injection"}
 MILESTONES = [
