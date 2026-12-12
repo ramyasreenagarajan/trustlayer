@@ -1,8 +1,8 @@
 {
   "name": "trustlayer-tfidf-svm",
-  "date": "2026-12-09",
-  "trained_on_rows": 3225,
-  "augmented_rows": 1560,
+  "date": "2026-12-12",
+  "trained_on_rows": 3391,
+  "augmented_rows": 1645,
   "text_cleaned_before_training": true,
   "classes": [
     "prompt_injection",
