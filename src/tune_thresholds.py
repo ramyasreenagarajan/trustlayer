@@ -30,7 +30,7 @@ ok = table[table["recall"] >= 0.95]
 t_susp = float(ok["t"].max()) if len(ok) else float(table["t"].min())
 ok = table[table["precision"] >= 0.95]
 t_att = float(ok["t"].min()) if len(ok) else 0.95
-t_att = min(max(t_att, t_susp + 0.2), 0.95)
+t_att = min(max(t_att, t_susp + 0.2, 0.5), 0.95)
 print(f"\nChosen by the rule: T_SUSPICIOUS = {t_susp}, T_ATTACK = {t_att}")
 
 out = {"t_suspicious": t_susp, "t_attack": t_att,
