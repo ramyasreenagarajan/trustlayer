@@ -26,8 +26,7 @@ def make():
     w = TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True)
     c = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=2, sublinear_tf=True)
     return make_pipeline(make_union(w, c), CalibratedClassifierCV(
-        LinearSVC(C=C, class_weight="balanced"), method="sigmoid", cv=5))
-
+        LinearSVC(C=C, class_weight="balanced", random_state=0), method="sigmoid", cv=5))
 
 def prep(df):
     return df["text"].astype(str).map(normalize)

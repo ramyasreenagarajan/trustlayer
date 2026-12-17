@@ -1,0 +1,6 @@
+data
+venv
+testenv
+.git
+notebooks
+docs
