@@ -100,7 +100,7 @@ function render(r){
   const cls = (r.verdict === "Likely scam" || r.verdict === "Prompt injection") ? "high" : r.verdict === "Suspicious" ? "mid" : "low";
   $("vTag").className = "tag " + cls;
   $("vTag").textContent = r.verdict;
-  $("vScore").textContent = "Risk score " + r.score + " of 100";
+  $("vScore").textContent = "Risk score " + r.score + " of 100 (a ranking signal, not a probability)";
   $("pin").style.left = Math.max(3, Math.min(97, r.score)) + "%";
 
   const strong = r.signs.filter(s => s.strength === "strong");
