@@ -10,3 +10,6 @@ Two consecutive rebuilds from the same data and code must give predicted probabi
 
 ## Calibration rule (written before running)
 The score is measured on the test set, which the model did not train on. If, in a band that has at least 15 messages, the observed attack rate differs from the average risk by more than 20 percentage points, the website will describe the score as "a ranking signal, not a probability". If every band with at least 15 messages is within 20 points, it may be described as roughly calibrated, with the caveat that the sets are small.
+
+## Explanation study rule (written before running)
+Five people each rate 10 messages. I will report the share of verdicts they judged right, the share of explanations they judged correct, and the average helpfulness, each with a 95% range. I will change at most two things because of the study, and each change needs a test. The study has few raters who are my friends, so it shows problems and does not prove quality.
