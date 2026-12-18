@@ -10,3 +10,13 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements-api.txt pytest httpx pandas
       - run: python -m pytest tests -q
+    
+docker:
+  runs-on: ubuntu-latest
+  steps:
+    - uses: actions/checkout@v4
+    - run: docker build -t trustlayer-api .
+    - run: |
+        docker run -d -p 8000:8000 --name t trustlayer-api
+        sleep 15
+        curl -sf http://localhost:8000/health
