@@ -75,7 +75,7 @@ Rule, written before looking at the numbers:
 - T_ATTACK is the lowest threshold at which at least 95% of flagged validation rows are real attacks, but never less than T_SUSPICIOUS + 0.2 and never above 0.95.
 - Thresholds are chosen on validation rows only, using a model trained on the train split only. Test and hard are reported once and never used to adjust anything.
 
-Chosen thresholds (from `models/deploy/thresholds.json`): suspicious 0.375, attack 0.575. The deployed model file is 2.7 MB.
+Chosen thresholds: see models/deploy/thresholds.json
 
 ## Not yet measured on the audited data
 - Test, hard-set and own-row scores of the deployed model

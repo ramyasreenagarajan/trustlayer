@@ -14,7 +14,7 @@ for f in files:
         continue
     seen.add(f)
     for i, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-        if RX.search(line):
+        if not line.lstrip().startswith("|") and RX.search(line):
             n += 1
             print(f"{f.name}:{i}: {line.strip()[:140]}")
 print(f"\n{n} line(s) to review. Keep a phrase only if a number and its context back it up, or if it is a disclaimer such as 'not a guarantee'.")

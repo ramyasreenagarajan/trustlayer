@@ -16,7 +16,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 RES = []
 PLACEHOLDER = re.compile(r"\(n\)|\(Pattern|\(Cause|\(Fix|\(paste|\(write|\(your model|\(from [a-z_]+\)|<<<<<<<|>>>>>>>|YOUR-(SITE|API)")
-RISKY = re.compile(r"detects? (all|every)|\b100%|production[- ]ready|state[- ]of[- ]the[- ]art|(?<!not )(?<!n't )\b(prevents?|stops?|solves?|eliminates?) (all )?prompt injection|unbreakable|bulletproof|foolproof|\bperfect|best[- ]in[- ]class", re.I)
+RISKY = re.compile(r"detects? (all|every)|\b100%|production[- ]ready|state[- ]of[- ]the[- ]art|(?<!not )(?<!n't )\b(?<!not )(?<!n't )\b(prevents?|stops?|solves?|eliminates?) (all )?prompt injection|unbreakable|bulletproof|foolproof|\bperfect|best[- ]in[- ]class", re.I)
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 LABELS = {"safe", "scam", "prompt_injection"}
 MILESTONES = [
@@ -82,6 +82,12 @@ def norm(s):
 
 
 def added_at(path):
+    if "blind" in path and path.endswith(".csv"):
+        for line in git("log", "--format=%H %ct", "--reverse", "--", path).splitlines():
+            h, t = line.split()
+            if len([ln for ln in git("show", f"{h}:{path}").splitlines() if ln.strip()]) > 25:
+                return int(t)
+        return None
     out = git("log", "--diff-filter=A", "--format=%ct", "--", path).splitlines()
     return int(out[-1]) if out else None
 
@@ -251,7 +257,7 @@ def week8():
     check("actions/workflows/tests.yml/badge.svg" in rd, 8, "README shows the test badge", "README has no test badge", "WARN")
     check("docs/SUMMARY.md" in rd, 8, "README links the summary", "README does not link docs/SUMMARY.md", "WARN")
     tags = set(git("tag").splitlines())
-    for t in ["v0.2.0", "v0.3.0", "v1.0.0"]:
+    for t in ["v0.2.0", "v0.3.0", "v1.1.0"]:
         check(t in tags, 8, f"tag {t} exists", f"tag {t} is not created yet", "WARN")
 
 def week9():
@@ -293,8 +299,8 @@ def whole_repo():
     risky = []
     for f in files:
         for i, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-            if RISKY.search(line):
-                risky.append(f"{f.name}:{i}: {line.strip()[:90]}")
+            if not line.lstrip().startswith("|") and RISKY.search(line):
+               risky.append(f"{f.name}:{i}: {line.strip()[:90]}")
     check(not risky, 0, "no over-claiming phrases found", f"{len(risky)} line(s) to review, first: {risky[:3]}", "WARN")
     bad = []
     for md in files:

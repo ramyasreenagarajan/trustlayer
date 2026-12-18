@@ -15,9 +15,10 @@ sys.stdout.reconfigure(encoding="utf-8")
 from common import load_split  # noqa: E402
 from normalize import normalize  # noqa: E402
 
-STEPS = [
-    ("build dataset", ["src/build_dataset.py"], None),
-    ("split", ["src/split_dataset.py"], "Overlap check passed"),
+FROZEN = (ROOT / "data/frozen_v1/train.csv").exists()
+FIRST = ([("extend training set only", ["src/extend_train.py"], "identical to v1.0")] if FROZEN else
+         [("build dataset", ["src/build_dataset.py"], None), ("split", ["src/split_dataset.py"], "Overlap check passed")])
+STEPS = FIRST + [
     ("dataset stats", ["src/dataset_stats.py"], None),
     ("augment", ["-m", "redteam.augment"], None),
     ("build robust model", ["src/build_robust.py"], "saved models/deploy/model.joblib"),

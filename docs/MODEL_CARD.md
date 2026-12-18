@@ -1,6 +1,6 @@
 # Model Card: TrustLayer detector
 
-**Model:** TF-IDF features (words and characters) with a calibrated linear SVM, plus a text cleaner and hand-written warning-sign rules. Numbers are in (SUMMARY.md).
+**Model:** TF-IDF features (words and characters) with a calibrated linear SVM, plus a text cleaner and hand-written warning-sign rules. Numbers are in [summary](SUMMARY.md).
 
 **Intended use:** help a person think twice about a message, and show which warning signs were found.
 
