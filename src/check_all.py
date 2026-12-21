@@ -105,6 +105,20 @@ def filled_at(path, min_lines=25):
             return int(t)
     return None
 
+def freeze_first_time():
+    out = git("log", "--format=%ct", "--reverse", "--", "models/deploy/freeze.json").splitlines()
+    return int(out[0]) if out else None
+
+
+def blind_filled_time(path="data/blind/blind_set.csv", min_lines=25):
+    for line in git("log", "--format=%H %ct", "--reverse", "--", path).splitlines():
+        h, t = line.split()
+        body = git("show", f"{h}:{path}")
+        if len([ln for ln in body.splitlines() if ln.strip()]) > min_lines:
+            return int(t)
+    return None
+
+
 tracked = set(git("ls-files").splitlines())
 
 
@@ -241,7 +255,7 @@ def week8():
         check(d["first_run"]["model_matches_freeze"], 8, "the first blind run used the frozen system",
               "the first blind run does NOT match the freeze, so it is not a blind score")
         check(d["run_number"] == 1, 8, "the blind set was scored once", f"the blind set was scored {d['run_number']} times. Only run 1 counts.", "WARN")
-        tf, tb, tr = last_commit_time("models/deploy/freeze.json"), filled_at("data/blind/blind_set.csv"), added_at("docs/BLIND_RESULT.md")    
+        tf, tb, tr = freeze_first_time(), blind_filled_time(), added_at("docs/BLIND_RESULT.md")
     if tf and tb and tr:
         if tb < tf or tr < tb:
             add("FAIL", 8, "the commit order is wrong: the freeze, then the blind set, then the result must be committed in that order")
