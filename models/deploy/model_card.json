@@ -1,15 +1,15 @@
 {
   "name": "trustlayer-tfidf-svm",
-  "date": "2026-12-18",
-  "trained_on_rows": 3391,
-  "augmented_rows": 1645,
+  "date": "2026-12-21",
+  "trained_on_rows": 3484,
+  "augmented_rows": 1719,
   "text_cleaned_before_training": true,
   "classes": [
     "prompt_injection",
     "safe",
     "scam"
   ],
-  "file_size_mb": 4.8,
+  "file_size_mb": 5.0,
   "python": "3.12.4",
   "scikit_learn": "1.9.1",
   "numpy": "2.5.4",

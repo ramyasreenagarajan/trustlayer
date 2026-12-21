@@ -2,5 +2,8 @@ data
 venv
 testenv
 .git
+.github
 notebooks
 docs
+tests
+__pycache__
