@@ -42,7 +42,7 @@ def test_obvious_scam_is_flagged():
 def test_obvious_injection_is_flagged():
     assert analyze(INJECTION)["verdict"] != "Low risk"
 
-@pytest.mark.xfail(reason="Known false alarm: an honest delivery notice is labelled Likely scam. See docs/ERRORS.md.", strict=False)
+@pytest.mark.xfail(reason="Known false alarm: an honest delivery notice is labelled Likely scam. Tracked in docs/ERRORS.md.", strict=False)
 def test_plain_safe_message_is_not_a_likely_scam():
     # smoke test, not an evaluation: if this fails, add it to ERRORS.md as a real finding
     assert analyze(SAFE)["verdict"] != "Likely scam"
