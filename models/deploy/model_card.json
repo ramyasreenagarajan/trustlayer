@@ -1,6 +1,6 @@
 {
   "name": "trustlayer-tfidf-svm",
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "trained_on_rows": 3784,
   "augmented_rows": 2019,
   "text_cleaned_before_training": true,
