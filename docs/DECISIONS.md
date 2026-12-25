@@ -13,3 +13,5 @@ The score is measured on the test set, which the model did not train on. If, in 
 
 ## Explanation study rule (written before running)
 Five people each rate 10 messages. I will report the share of verdicts they judged right, the share of explanations they judged correct, and the average helpfulness, each with a 95% range. I will change at most two things because of the study, and each change needs a test. The study has few raters who are my friends, so it shows problems and does not prove quality.
+
+If the delivery-notice test passes when the model is trained without augmentation, the padding augmentation is the suspected cause. I will make padding label-neutral (added to every class at the same rate) and keep the change only if the regression gate passes. Decided after seeing the failure, so it is post hoc.
