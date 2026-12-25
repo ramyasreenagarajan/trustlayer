@@ -155,5 +155,4 @@ When the preview looks right, move on to Part C (`docs/brief.md`).
 ```
 py src/rebuild_all.py
 ```
-
 This rebuilds the dataset, the splits, the model, the thresholds and the red-team measurements in order, and stops at the first failure. Running it twice gives the same predicted probabilities (checked by the script). The public datasets must be downloaded first (see docs/DATASET.md). The label audit sheets are kept locally and are not published.
